@@ -2,23 +2,36 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planos para 2027</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eef7}
-header{padding:22px 18px 10px;max-width:1100px;margin:auto}h1{margin:0 0 6px;font-size:28px}.sub{color:#9fb0c3;margin:0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8f7;color:#1c2b26}
+header{padding:22px 18px 10px;max-width:1100px;margin:auto}h1{margin:0 0 6px;font-size:28px}.sub{color:#5c6f68;margin:0}
 main{max-width:1100px;margin:auto;padding:14px 18px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:#131c2e;border:1px solid #22314d;border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.card h3{margin:0 0 8px}.big{font-size:28px;font-weight:800;color:#5eead4}.muted{color:#9fb0c3;font-size:14px}
-.bar{height:12px;background:#22314d;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#38bdf8)}
-button,input,select,textarea{background:#0f172a;color:#e8eef7;border:1px solid #334155;border-radius:10px;padding:10px 12px;font:inherit}
-button{background:#0d9488;border-color:#0d9488;font-weight:700;cursor:pointer}button.ghost{background:transparent}
+.card{background:#ffffff;border:1px solid #e2eae6;border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card h3{margin:0 0 8px}.big{font-size:28px;font-weight:800;color:#1f9d74}.muted{color:#5c6f68;font-size:14px}
+.bar{height:12px;background:#e2eae6;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#1f9d74,#ff7a66)}
+button,input,select,textarea{background:#eef7f3;color:#1c2b26;border:1px solid #e2eae6;border-radius:10px;padding:10px 12px;font:inherit}
+button{background:#1f9d74;border-color:#1f9d74;font-weight:700;cursor:pointer}button.ghost{background:transparent}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
-table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #22314d;text-align:left}
-.badge{display:inline-block;padding:3px 9px;border-radius:99px;background:#134e4a;color:#5eead4;font-size:12px;font-weight:700}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.item{background:#0f172a;border:1px solid #22314d;border-radius:12px;padding:12px;margin:10px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#131c2e;border-color:#334155}.tabs button.on{background:#0d9488}
-label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #1e293b}label input{width:auto;margin-top:3px}
-a{color:#5eead4}footer{color:#64748b;text-align:center;padding:20px;font-size:13px}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #e2eae6;text-align:left}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;background:#e7f6f0;color:#1f9d74;font-size:12px;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.item{background:#eef7f3;border:1px solid #e2eae6;border-radius:12px;padding:12px;margin:10px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#ffffff;border-color:#e2eae6}.tabs button.on{background:#1f9d74}
+label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #e7f6f0}label input{width:auto;margin-top:3px}
+a{color:#1f9d74}footer{color:#5c6f68;text-align:center;padding:20px;font-size:13px}
 @media(max-width:560px){h1{font-size:23px}.big{font-size:23px}}
-</style></head>
+</style><style id="planos-light-override">
+  :root{--raio:18px}
+  body{background:#f6f8f7!important;color:#1c2b26!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+  header,.wrap,.container,main{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}
+  header{border-bottom-left-radius:26px!important;border-bottom-right-radius:26px!important}
+  .card,.box,.panel,section>div{background:#ffffff!important;border-color:#e2eae6!important;border-radius:var(--raio)!important;color:#1c2b26!important}
+  .badge,.pill,.tag{border-radius:999px!important;background:#e7f6f0!important;color:#1f9d74!important}
+  .warn,.alert,.alerta{background:#fdecea!important;color:#b23a2a!important}
+  .amber,.amb{background:#fff4e8!important;border-color:#f3d9b8!important;color:#8a5a12!important}
+  button,.btn{border-radius:10px!important}
+  @media (max-width:480px){.grid,.cols,.row{grid-template-columns:1fr!important}}
+</style>
+
+</head>
 <body><header><h1>Planos para 2027</h1><p class="sub">Metas por trimestre, concursos de exemplo e treino de questões. Tudo fictício e editável.</p></header>
 <main>
 <div class="card"><h3>Progresso geral</h3><div class="bar"><i id="prog" style="width:0%"></i></div><p class="muted" id="progt"></p></div>
