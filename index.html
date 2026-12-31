@@ -1,159 +1,1125 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Planos para 2027</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8f7;color:#1c2b26}
-header{padding:22px 18px 10px;max-width:1100px;margin:auto}h1{margin:0 0 6px;font-size:28px}.sub{color:#5c6f68;margin:0}
-main{max-width:1100px;margin:auto;padding:14px 18px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:#ffffff;border:1px solid #e2eae6;border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.card h3{margin:0 0 8px}.big{font-size:28px;font-weight:800;color:#1f9d74}.muted{color:#5c6f68;font-size:14px}
-.bar{height:12px;background:#e2eae6;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#1f9d74,#ff7a66)}
-button,input,select,textarea{background:#eef7f3;color:#1c2b26;border:1px solid #e2eae6;border-radius:10px;padding:10px 12px;font:inherit}
-button{background:#1f9d74;border-color:#1f9d74;font-weight:700;cursor:pointer}button.ghost{background:transparent}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
-table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #e2eae6;text-align:left}
-.badge{display:inline-block;padding:3px 9px;border-radius:99px;background:#e7f6f0;color:#1f9d74;font-size:12px;font-weight:700}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.item{background:#eef7f3;border:1px solid #e2eae6;border-radius:12px;padding:12px;margin:10px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#ffffff;border-color:#e2eae6}.tabs button.on{background:#1f9d74}
-label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #e7f6f0}label input{width:auto;margin-top:3px}
-a{color:#1f9d74}footer{color:#5c6f68;text-align:center;padding:20px;font-size:13px}
-@media(max-width:560px){h1{font-size:23px}.big{font-size:23px}}
-</style><style id="planos-light-override">
-  :root{--raio:18px}
-  body{background:#f6f8f7!important;color:#1c2b26!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
-  header,.wrap,.container,main{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}
-  header{border-bottom-left-radius:26px!important;border-bottom-right-radius:26px!important}
-  .card,.box,.panel,section>div{background:#ffffff!important;border-color:#e2eae6!important;border-radius:var(--raio)!important;color:#1c2b26!important}
-  .badge,.pill,.tag{border-radius:999px!important;background:#e7f6f0!important;color:#1f9d74!important}
-  .warn,.alert,.alerta{background:#fdecea!important;color:#b23a2a!important}
-  .amber,.amb{background:#fff4e8!important;border-color:#f3d9b8!important;color:#8a5a12!important}
-  button,.btn{border-radius:10px!important}
-  @media (max-width:480px){.grid,.cols,.row{grid-template-columns:1fr!important}}
-</style>
-
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5a4d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E" />
+<title>Planos para 2027 — Exemplo</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
 
-/* === Paridade visual (gradiente escuro) & Mobile (44px, formulários em coluna) === */
-html, body {
-  min-height: 100vh;
-}
-body {
-  background-color: #0b1220;
-  background-image:
-    radial-gradient(ellipse 80% 55% at 15% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 88% 8%, rgba(20, 184, 166, 0.16), transparent 58%),
-    linear-gradient(165deg, #0b1220 0%, #0f1b2e 55%, #09131c 100%) !important;
-  background-attachment: fixed;
-}
-button, .btn, [role="button"], input[type="submit"], input[type="button"] {
-  min-height: 44px;
-}
-input[type="checkbox"] {
-  width: 22px;
-  height: 22px;
-  min-width: 22px;
-  min-height: 22px;
-  cursor: pointer;
-  accent-color: #10b981;
-}
-.table-wrap, .table-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-table {
-  max-width: 100%;
-}
-@media (max-width: 600px) {
-  form, .form-row, .inline-form, .add-form {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 10px !important;
+  * { box-sizing: border-box; }
+  :root{
+    color-scheme: light dark;
+    --bg:#f2f7f3; --surface:#ffffff; --surface-alt:#e9f2ec;
+    --text:#14201c; --dim:#5c6f68; --border:#d9e6dd;
+    --accent:#0e5a4d; --on-accent:#ffffff;
+    --coral:#e85d3d; --coral-bg:#fdeee9;
+    --amber:#b97a14; --amber-bg:#fdf3df;
+    --blue:#2563eb; --blue-bg:#e8effd;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(20,32,28,.06);
   }
-  form input:not([type="checkbox"]):not([type="radio"]),
-  form select,
-  form textarea,
-  form button,
-  .form-row input,
-  .form-row select,
-  .form-row button {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    min-height: 44px !important;
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1512; --surface:#17211c; --surface-alt:#1e2b24;
+      --text:#eef5f0; --dim:#9db3a8; --border:#2a3a32;
+      --accent:#2ea88c; --on-accent:#06231c;
+      --coral:#ff7a59; --coral-bg:#33201a;
+      --amber:#e8b45a; --amber-bg:#2e2614;
+      --blue:#7aa5f8; --blue-bg:#1a2438;
+      --shadow:none;
+    }
   }
-  table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    white-space: nowrap;
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.5;
   }
-}
+  main{ max-width:768px; margin:0 auto; padding:0 16px 128px; }
+  button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; min-height:40px; }
+  button:focus-visible, input:focus-visible{ outline:3px solid var(--amber); outline-offset:2px; }
+  h1,h2,h3,.display{ font-family:"Nunito",system-ui,sans-serif; }
+  svg{ flex:none; }
 
+  .sec-head{ padding:24px 0 16px; }
+  .sec-head h1{ font-size:30px; line-height:36px; font-weight:900; margin:0; }
+  .sec-head p{ margin:4px 0 0; font-size:14px; color:var(--dim); }
+  h2.section{ font-size:20px; line-height:28px; font-weight:900; margin:0; padding:28px 0 8px; }
+  .card{ background:var(--surface); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); }
+  .dim{ color:var(--dim); }
+  .small{ font-size:14px; line-height:1.6; }
 
-/* Coral & Âmbar visíveis + altura igual nos trimestres */
-.grid, .quarters, .cards-grid {
-  align-items: stretch;
-}
-.card, .quarter-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.badge, .status-badge, .tag {
-  background: rgba(245, 158, 11, 0.18);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.45);
-}
-.alert, .warning, .deadline, .coral-accent {
-  border-color: rgba(251, 113, 133, 0.45);
-  color: #fb7185;
-}
-.option-btn button, .quiz-option button {
-  display: none !important;
-}
+  /* ---------- Início ---------- */
+  .hero{ display:flex; align-items:center; gap:20px; background:var(--accent);
+    color:var(--on-accent); border-radius:var(--radius); padding:20px; }
+  .ring{ position:relative; width:124px; height:124px; flex:none; }
+  .ring svg{ width:100%; height:100%; transform:rotate(-90deg); display:block; }
+  .ring .pct{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:"Nunito",system-ui,sans-serif; font-size:30px; font-weight:900; }
+  .hero-body{ min-width:0; }
+  .hero-title{ font-family:"Nunito",system-ui,sans-serif; font-size:20px; line-height:1.35;
+    font-weight:900; margin:0; }
+  .hero-note{ margin:4px 0 0; font-size:14px; opacity:.85; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip{ background:rgba(255,255,255,.2); border-radius:999px; padding:4px 12px;
+    font-size:12px; font-weight:700; }
 
+  .prazo{ display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:var(--surface); border-radius:var(--radius); padding:16px;
+    box-shadow:var(--shadow); margin-bottom:8px; }
+  .prazo .icon-circle{ width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; }
+  .prazo .icon-circle.coral{ background:var(--coral-bg); color:var(--coral); }
+  .prazo .icon-circle.amber{ background:var(--amber-bg); color:var(--amber); }
+  .prazo .grow{ flex:1; min-width:0; }
+  .prazo .org{ display:block; font-family:"Nunito",system-ui,sans-serif; font-weight:800; line-height:1.35; }
+  .prazo .sub{ display:block; font-size:14px; color:var(--dim); }
+  .prazo .dias{ font-family:"Nunito",system-ui,sans-serif; font-size:14px; font-weight:900; }
+  .prazo .dias.coral{ color:var(--coral); } .prazo .dias.amber{ color:var(--amber); }
+  .prazo .chev{ color:var(--dim); }
+
+  .frentes{ display:grid; gap:12px; }
+  @media (min-width:640px){ .frentes{ grid-template-columns:1fr 1fr; } }
+  .frente-icon{ width:48px; height:48px; border-radius:16px;
+    display:flex; align-items:center; justify-content:center; }
+  .frente h3{ font-size:18px; line-height:1.25; font-weight:900; margin:12px 0 0; }
+  .frente .resumo{ font-family:"Nunito",system-ui,sans-serif; font-size:14px; font-weight:800; margin:0; }
+  .frente .detalhe{ font-size:14px; line-height:1.65; color:var(--dim); margin:8px 0 0; }
+
+  .cta{ display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:var(--amber-bg); border-radius:var(--radius); padding:20px; margin-top:24px; }
+  .cta .grow{ flex:1; }
+  .cta .t{ display:block; font-family:"Nunito",system-ui,sans-serif; font-size:18px; font-weight:900; }
+  .cta .s{ display:block; font-size:14px; color:var(--dim); }
+  .disclaimer{ font-size:13px; color:var(--dim); margin:20px 2px 0; line-height:1.6; }
+
+  /* ---------- Checklist (metas e isenção) ---------- */
+  .stack{ display:grid; gap:24px; }
+  .stack-sm{ display:grid; gap:16px; }
+  .trim-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .trim-head h2{ font-size:20px; font-weight:900; margin:0; }
+  .trim-head h2 .periodo{ font-size:14px; font-weight:800; color:var(--dim); }
+  .trim-count{ font-family:"Nunito",system-ui,sans-serif; font-size:14px; font-weight:900; color:var(--accent); }
+  .tema{ font-family:"Nunito",system-ui,sans-serif; font-weight:800; color:var(--amber); margin:0; }
+  .progress{ height:10px; background:var(--surface-alt); border-radius:999px; overflow:hidden; margin-top:12px; }
+  .progress > div{ height:100%; background:var(--accent); border-radius:999px; transition:width .3s ease; }
+  .progress.amber > div{ background:var(--amber); }
+  ul.checks{ list-style:none; margin:16px 0 0; padding:0; display:grid; gap:4px; }
+  ul.checks label{ position:relative; display:flex; align-items:flex-start; gap:12px;
+    padding:10px 8px; border-radius:16px; cursor:pointer; }
+  ul.checks label:active{ background:var(--surface-alt); }
+  .cb{ position:relative; width:28px; height:28px; flex:none; margin-top:2px; }
+  .cb input{ appearance:none; -webkit-appearance:none; width:28px; height:28px; margin:0;
+    border-radius:50%; border:2px solid var(--border); background:var(--surface); cursor:pointer; }
+  .cb input:checked{ border-color:var(--accent); background:var(--accent); }
+  .cb svg{ position:absolute; inset:0; margin:auto; color:var(--on-accent); opacity:0; pointer-events:none; }
+  .cb input:checked + svg{ opacity:1; }
+  .check-text{ font-size:15px; line-height:1.65; }
+  .check-text.done{ color:var(--dim); text-decoration:line-through; }
+  .check-title{ display:block; font-family:"Nunito",system-ui,sans-serif; font-weight:800; }
+  .check-title.done{ color:var(--dim); text-decoration:line-through; }
+  .check-detail{ display:block; font-size:14px; line-height:1.65; color:var(--dim); }
+
+  /* ---------- Concursos ---------- */
+  .card h2.with-icon, .card h3.with-icon{ display:flex; align-items:center; gap:8px;
+    font-size:18px; font-weight:900; margin:0; }
+  ul.ticks{ list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px;
+    font-size:14px; line-height:1.65; }
+  ul.ticks li{ display:flex; gap:8px; }
+  ul.ticks svg{ margin-top:2px; }
+  .concurso{ transition:opacity .2s ease; }
+  .concurso.descartado{ opacity:.55; }
+  .conc-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .conc-head h3{ font-size:18px; line-height:1.25; font-weight:900; margin:0; }
+  .conc-head .cargo{ font-size:14px; font-weight:600; color:var(--dim); margin:0; }
+  .badge{ flex:none; border-radius:999px; padding:4px 12px;
+    font-family:"Nunito",system-ui,sans-serif; font-size:12px; font-weight:900; }
+  .badge.coral{ background:var(--coral-bg); color:var(--coral); }
+  .badge.amber{ background:var(--amber-bg); color:var(--amber); }
+  .badge.muted{ background:var(--surface-alt); color:var(--dim); }
+  .badge.blue{ background:var(--blue-bg); color:var(--blue); }
+  .salario{ font-family:"Nunito",system-ui,sans-serif; font-size:30px; line-height:36px;
+    font-weight:900; color:var(--accent); margin:12px 0 0; }
+  .salario-nota{ font-size:14px; color:var(--dim); margin:0; }
+  .vagas{ font-size:14px; color:var(--dim); margin:4px 0 0; }
+  dl.facts{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0 0; font-size:14px; }
+  .fact{ background:var(--surface-alt); border-radius:16px; padding:12px; }
+  .fact dt{ font-family:"Nunito",system-ui,sans-serif; font-size:12px; font-weight:900;
+    text-transform:uppercase; letter-spacing:.04em; color:var(--dim); }
+  .fact dd{ margin:2px 0 0; font-family:"Nunito",system-ui,sans-serif; font-size:16px; font-weight:800; }
+  .fact dd .countdown{ display:block; font-size:12px; font-weight:700; color:var(--dim); }
+  .requisito{ font-size:14px; line-height:1.65; margin:16px 0 0; }
+  .requisito strong{ font-family:"Nunito",system-ui,sans-serif; font-weight:900; }
+  .alerta{ display:flex; gap:8px; background:var(--coral-bg); color:var(--coral);
+    border-radius:16px; padding:12px; font-size:14px; font-weight:600; line-height:1.65; margin:12px 0 0; }
+  .alerta svg{ margin-top:2px; }
+  .leitura{ font-size:14px; line-height:1.65; color:var(--dim); margin:12px 0 0; }
+  .status{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px;
+    background:var(--surface-alt); border-radius:999px; padding:4px; margin-top:16px; }
+  .status button{ border-radius:999px; font-family:"Nunito",system-ui,sans-serif;
+    font-size:14px; font-weight:800; color:var(--dim); transition:background .15s ease,color .15s ease; }
+  .status button.ativo-pensando{ background:var(--surface); color:var(--text); box-shadow:var(--shadow); }
+  .status button.ativo-inscrito{ background:var(--accent); color:var(--on-accent); }
+  .status button.ativo-descartado{ background:var(--coral); color:#fff; }
+  .regras{ background:var(--amber-bg); border-radius:var(--radius); padding:20px; margin-top:24px; }
+
+  /* ---------- Isenção ---------- */
+  .isencao-grid{ display:grid; gap:12px; }
+  @media (min-width:640px){ .isencao-grid{ grid-template-columns:1fr 1fr; } }
+  .info-card{ border-radius:var(--radius); padding:20px; }
+  .info-card.blue{ background:var(--blue-bg); }
+  .info-card.coral{ background:var(--coral-bg); }
+  .info-card h2{ display:flex; align-items:center; gap:8px; font-size:18px; font-weight:900; margin:0; }
+  .info-card p{ font-size:14px; line-height:1.65; margin:8px 0 0; }
+  .aviso{ display:flex; gap:8px; background:var(--amber-bg); border-radius:var(--radius);
+    padding:16px; font-size:14px; font-weight:600; line-height:1.65; margin:16px 0 0; }
+  .aviso svg{ margin-top:2px; color:var(--amber); }
+  .doacoes-head{ display:flex; align-items:center; gap:16px; }
+  .gotas{ display:flex; gap:4px; flex:none; }
+  .gotas .on{ color:var(--coral); } .gotas .off{ color:var(--border); }
+  .doacoes-head p{ flex:1; min-width:0; font-size:14px; line-height:1.65; margin:0; }
+  .doacoes-head strong{ font-family:"Nunito",system-ui,sans-serif; font-size:18px; }
+  .doacoes-head .sub{ display:block; color:var(--dim); }
+  form.doacao{ margin-top:20px; display:grid; gap:12px; }
+  .form-row{ display:grid; grid-template-columns:1fr auto; gap:8px; }
+  form.doacao label span{ font-family:"Nunito",system-ui,sans-serif; font-size:14px; font-weight:800; }
+  form.doacao input{ display:block; width:100%; margin-top:4px; border:1px solid var(--border);
+    background:var(--bg); color:var(--text); border-radius:16px; padding:10px 12px;
+    font:inherit; font-size:16px; min-height:44px; }
+  .btn-coral{ align-self:end; background:var(--coral); color:#fff; border-radius:999px;
+    padding:10px 20px; font-family:"Nunito",system-ui,sans-serif; font-weight:800; }
+  .form-erro{ font-size:14px; font-weight:600; color:var(--coral); margin:0; }
+  .vazio{ display:flex; align-items:center; gap:8px; font-size:14px; color:var(--dim); margin:20px 0 0; }
+  .vazio svg{ color:var(--coral); }
+  ul.doacoes{ list-style:none; margin:20px 0 0; padding:0; }
+  ul.doacoes li{ display:flex; align-items:center; gap:12px; padding:12px 0;
+    border-top:1px solid var(--border); }
+  ul.doacoes li:first-child{ border-top:none; }
+  ul.doacoes .grow{ flex:1; min-width:0; }
+  ul.doacoes .data{ display:block; font-family:"Nunito",system-ui,sans-serif; font-weight:800; }
+  ul.doacoes .nota{ display:block; font-size:14px; color:var(--dim);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .del{ width:40px; height:40px; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; color:var(--dim); }
+  .del:active{ background:var(--coral-bg); color:var(--coral); }
+
+  /* ---------- Questões ---------- */
+  .placar{ display:flex; align-items:center; gap:12px; }
+  .placar .trofeu{ color:var(--amber); }
+  .placar p{ flex:1; margin:0; font-family:"Nunito",system-ui,sans-serif; font-weight:800; }
+  .placar .sub{ display:block; font-size:14px; font-weight:700; color:var(--dim); }
+  .btn-soft{ display:inline-flex; align-items:center; gap:4px; background:var(--surface-alt);
+    border-radius:999px; padding:0 12px; font-family:"Nunito",system-ui,sans-serif;
+    font-size:14px; font-weight:800; color:var(--dim); }
+  .btn-soft.coral-solid{ background:var(--coral); color:#fff; }
+  .btn-soft.plain{ color:var(--text); }
+  .confirm-reset{ display:flex; gap:4px; flex:none; }
+  .quiz-progress{ margin-top:16px; }
+  .final{ background:var(--accent); color:var(--on-accent); border-radius:var(--radius);
+    padding:24px; text-align:center; margin-top:20px; }
+  .final h2{ font-size:24px; font-weight:900; margin:12px 0 0; }
+  .final p{ font-size:14px; opacity:.85; margin:4px 0 0; }
+  .questao{ margin-top:20px; }
+  .questao-meta{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0; }
+  .questao-num{ font-family:"Nunito",system-ui,sans-serif; font-size:14px; font-weight:900; color:var(--dim); }
+  .pergunta{ font-size:18px; line-height:1.65; font-weight:600; margin:16px 0 0;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .opcoes{ display:grid; gap:8px; margin-top:20px; }
+  .opcao{ display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    border:2px solid var(--border); background:var(--bg); border-radius:16px;
+    padding:12px 16px; font-size:15px; line-height:1.4; transition:border-color .15s ease; }
+  .opcao:active:not(:disabled){ border-color:var(--accent); }
+  .opcao:disabled{ cursor:default; }
+  .opcao .letra{ width:32px; height:32px; border-radius:50%; flex:none;
+    display:flex; align-items:center; justify-content:center; background:var(--surface-alt);
+    font-family:"Nunito",system-ui,sans-serif; font-size:14px; font-weight:900; }
+  .opcao.certa{ border-color:var(--accent); background:var(--surface-alt); font-weight:700; }
+  .opcao.certa .letra{ background:var(--accent); color:var(--on-accent); }
+  .opcao.errada{ border-color:var(--coral); background:var(--coral-bg); font-weight:700; }
+  .opcao.errada .letra{ background:var(--coral); color:#fff; }
+  .opcao.apagada{ opacity:.6; }
+  .feedback{ border-radius:16px; padding:16px; margin-top:20px; }
+  .feedback.ok{ background:var(--surface-alt); }
+  .feedback.no{ background:var(--coral-bg); }
+  .feedback .veredito{ font-family:"Nunito",system-ui,sans-serif; font-size:18px; font-weight:900; margin:0; }
+  .feedback.ok .veredito{ color:var(--accent); }
+  .feedback.no .veredito{ color:var(--coral); }
+  .feedback .explicacao{ font-size:14px; line-height:1.65; margin:4px 0 0; }
+  .btn-primary{ width:100%; background:var(--accent); color:var(--on-accent); border-radius:999px;
+    padding:12px; margin-top:16px; font-family:"Nunito",system-ui,sans-serif;
+    font-size:16px; font-weight:900; }
+  .mapa{ display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; }
+  .mapa button{ width:40px; height:40px; border-radius:50%;
+    font-family:"Nunito",system-ui,sans-serif; font-size:14px; font-weight:900;
+    background:var(--surface); color:var(--dim); box-shadow:var(--shadow); }
+  .mapa button.acertou{ background:var(--accent); color:var(--on-accent); }
+  .mapa button.errou{ background:var(--coral); color:#fff; }
+  .mapa button.atual{ box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--amber); }
+
+  /* ---------- Rotina ---------- */
+  .rotina-card h2{ font-size:18px; font-weight:900; margin:0; }
+  .rotina-card ul.ticks{ color:var(--dim); font-size:15px; }
+  .rotina-card ul.ticks svg{ color:var(--accent); }
+  .fio{ background:var(--surface-alt); border-radius:var(--radius); padding:20px;
+    font-size:14px; line-height:1.65; margin:24px 0 0; }
+  .fio strong{ font-family:"Nunito",system-ui,sans-serif; }
+
+  /* ---------- Navegação inferior ---------- */
+  nav.tabs{ position:fixed; left:0; right:0; bottom:0; z-index:10;
+    background:var(--surface); border-top:1px solid var(--border);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+  nav.tabs .inner{ max-width:768px; margin:0 auto; display:grid; grid-template-columns:repeat(6,1fr); }
+  nav.tabs button{ display:flex; flex-direction:column; align-items:center; gap:2px;
+    padding:8px 0; font-family:"Nunito",system-ui,sans-serif; font-size:11px; font-weight:800;
+    color:var(--dim); }
+  nav.tabs button.ativo{ color:var(--accent); }
+
+  @media (prefers-reduced-motion:reduce){
+    .progress > div, .status button, .opcao, .concurso{ transition:none; }
+  }
 </style>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
 </head>
-<body><header><h1>Planos para 2027</h1><p class="sub">Metas por trimestre, concursos de exemplo e treino de questões. Tudo fictício e editável.</p></header>
-<main>
-<div class="card"><h3>Progresso geral</h3><div class="bar"><i id="prog" style="width:0%"></i></div><p class="muted" id="progt"></p></div>
-<div class="grid" style="margin-top:14px" id="quarters"></div>
-<div class="card" style="margin-top:14px"><h3>Concursos de exemplo</h3>
-<table><tr><th>Concurso</th><th>Área</th><th>Prova</th><th>Status</th></tr>
-<tr><td>Órgão Exemplo A</td><td>Tecnologia</td><td>Mar/2027</td><td><span class="badge">Estudando</span></td></tr>
-<tr><td>Órgão Exemplo B</td><td>Suporte</td><td>Jun/2027</td><td><span class="badge">Aguardando edital</span></td></tr></table>
-<p class="muted">Dica: verifique no edital as hipóteses de isenção da taxa de inscrição e os prazos para pedir.</p></div>
-<div class="card" style="margin-top:14px"><h3>Treino de questões</h3><p id="q"></p><div id="opts"></div>
-<p class="muted" id="score"></p><button onclick="next()">Próxima questão</button></div>
-</main>
-<footer>Projeto de demonstração — todos os dados exibidos são fictícios, apenas para exemplo.</footer>
+<body>
+<main id="app"></main>
+<nav class="tabs" aria-label="Seções do plano"><div class="inner" id="tabbar"></div></nav>
+
 <script>
-const KEY='planos2027-demo-v1';
-const QS=[
- {q:'Um e-mail falso imitando um banco para roubar senha é exemplo de:',o:['DDoS','Phishing','Ransomware','Backup'],a:1,e:'Phishing usa isca e página falsa para capturar credenciais.'},
- {q:'Qual protocolo é usado para transferir páginas web de forma segura?',o:['FTP','SMTP','HTTPS','DHCP'],a:2,e:'HTTPS é HTTP com TLS.'},
- {q:'Em redes, o DNS serve para:',o:['Traduzir nomes em endereços IP','Aumentar a banda','Criptografar discos','Gerenciar senhas'],a:0,e:'DNS resolve nomes de domínio.'},
- {q:'Qual é a função de um firewall?',o:['Imprimir documentos','Filtrar tráfego de rede','Editar imagens','Compilar código'],a:1,e:'Firewall aplica regras de tráfego.'},
- {q:'Senha forte e única por serviço ajuda principalmente contra:',o:['Queda de energia','Reuso de credenciais vazadas','Lentidão do Wi-Fi','Falta de espaço'],a:1,e:'Evita que um vazamento abra todas as contas.'}];
-let st=JSON.parse(localStorage.getItem(KEY)||'null')||{done:{},qi:0,ok:0,total:0};
-const QUARTERS=[['1º trimestre',['Organizar as finanças','Começar uma rotina de estudos','Fechar pendências da faculdade ou curso']],
-['2º trimestre',['Primeira renda extra de teste','Certificação ou curso concluído','Currículo atualizado']],
-['3º trimestre',['Aplicar para vagas melhores','Concurso-alvo com estudo focado','Conteúdo com constância']],
-['4º trimestre',['Revisar o que deu resultado','Reserva de emergência de 1 mês','Planejar o ano seguinte']]];
-function save(){localStorage.setItem(KEY,JSON.stringify(st))}
-function renderQ(){quarters.innerHTML=QUARTERS.map((q,qi)=>`<div class="card"><h3>${q[0]}</h3>`+
- q[1].map((t,ti)=>{const id=qi+'-'+ti;return `<label><input type="checkbox" ${st.done[id]?'checked':''} onchange="toggle('${id}',this.checked)"><span>${t}</span></label>`}).join('')+'</div>').join('');
- const total=12,done=Object.values(st.done).filter(Boolean).length;
- prog.style.width=(done/total*100)+'%';progt.textContent=done+' de '+total+' metas marcadas';}
-function toggle(id,v){st.done[id]=v;save();renderQ()}
-function showQ(){const item=QS[st.qi%QS.length];q.textContent=item.q;
- opts.innerHTML=item.o.map((o,i)=>`<div class="item"><button class="ghost" onclick="answer(${i})">${'ABCD'[i]}) ${o}</button></div>`).join('');
- score.textContent='Placar: '+st.ok+' acertos em '+st.total+' respostas';}
-function answer(i){const item=QS[st.qi%QS.length];st.total++;
- if(i===item.a){st.ok++;alert('Correto! '+item.e)}else alert('Não foi dessa vez. '+item.e);
- save();showQ()}
-function next(){st.qi++;save();showQ()}
-renderQ();showQ();
-</script></body></html>
+(function(){
+  "use strict";
+
+  /* ================= Conteúdo de exemplo (fictício) ================= */
+
+  var FRENTES = [
+    { id:"proteger", titulo:"Evitar armadilhas", resumo:"Proteger o orçamento",
+      detalhe:"Compras por impulso e parcelamentos longos costumam travar qualquer plano. A ideia de exemplo: decidir antes, comparar preços e só parcelar o que realmente importa, mantendo uma reserva para imprevistos.",
+      cor:"#e85d3d", corFundo:"#fdeee9", icone:"shield" },
+    { id:"carreira", titulo:"Crescer na carreira", resumo:"Novas oportunidades",
+      detalhe:"Estudar com constância, montar um portfólio de projetos e praticar um segundo idioma são passos de exemplo para disputar vagas melhores, presenciais ou remotas.",
+      cor:"#2563eb", corFundo:"#e8effd", icone:"rocket" },
+    { id:"renda", titulo:"Renda extra", resumo:"Ajudar e vender",
+      detalhe:"Oferecer serviços, vender produtos ou produzir conteúdo são caminhos de exemplo para complementar a renda. Começar pequeno, validar com os primeiros clientes e só então ampliar.",
+      cor:"#b97a14", corFundo:"#fdf3df", icone:"store" },
+    { id:"concurso", titulo:"Concurso", resumo:"Estabilidade no longo prazo",
+      detalhe:"O caminho mais lento, mas que pode trazer estabilidade. Acompanhar editais, conferir os requisitos de formação e estudar pelas matérias que mais caem na área escolhida.",
+      cor:"#0e5a4d", corFundo:"#e6f2ec", icone:"cap" }
+  ];
+
+  var TRIMESTRES = [
+    { id:"t1", titulo:"1º trimestre", periodo:"jan–mar", tema:"Fechar a base", metas:[
+      { id:"t1-1", texto:"Montar o cronograma semanal de estudos e revisar o plano no fim de cada semana." },
+      { id:"t1-2", texto:"Organizar documentos e comprovantes importantes em uma pasta única." },
+      { id:"t1-3", texto:"Separar uma reserva inicial de R$ 500 e definir um aporte mensal de R$ 100." },
+      { id:"t1-4", texto:"Estudar 1 hora por dia útil, alternando português e informática." },
+      { id:"t1-5", texto:"Fazer 100 questões de treino e registrar os erros em um caderno simples." },
+      { id:"t1-6", texto:"Escolher até 2 concursos de exemplo para acompanhar no semestre." }
+    ]},
+    { id:"t2", titulo:"2º trimestre", periodo:"abr–jun", tema:"Primeira renda nova", metas:[
+      { id:"t2-1", texto:"Publicar um projeto simples no portfólio." },
+      { id:"t2-2", texto:"Oferecer um serviço de exemplo para 3 clientes potenciais. Um cliente pagando já valida a ideia." },
+      { id:"t2-3", texto:"Concluir um curso curto de especialização na área escolhida." },
+      { id:"t2-4", texto:"Atingir R$ 1.000 de reserva." }
+    ]},
+    { id:"t3", titulo:"3º trimestre", periodo:"jul–set", tema:"Subir de nível", metas:[
+      { id:"t3-1", texto:"Fazer um simulado completo por mês, com tempo marcado." },
+      { id:"t3-2", texto:"Atualizar o currículo e candidatar-se a 10 vagas de exemplo." },
+      { id:"t3-3", texto:"Revisar os temas com mais erros e refazer 200 questões." }
+    ]},
+    { id:"t4", titulo:"4º trimestre", periodo:"out–dez", tema:"Colher", metas:[
+      { id:"t4-1", texto:"Revisar o ano e registrar o que funcionou de verdade." },
+      { id:"t4-2", texto:"Atingir R$ 3.000 de reserva." },
+      { id:"t4-3", texto:"Planejar as metas do ano seguinte com base no que faltou." }
+    ]}
+  ];
+
+  var CONCURSOS = [
+    { id:"ex-a", orgao:"Órgão Exemplo A", cargo:"Analista de TI — Redes",
+      vagas:"10 vagas imediatas + 50 de cadastro de reserva",
+      salario:"R$ 8.000", salarioNota:"valor de exemplo · 40h semanais",
+      inscricao:"até 15/02/2027", inscricaoFim:"2027-02-15", taxa:"R$ 100",
+      banca:"Banca Exemplo A", prova:"28/03/2027", provaData:"2027-03-28",
+      requisito:"Graduação em Tecnologia da Informação ou área correlata (exemplo).",
+      alerta:"Confira sempre o item de requisitos do edital oficial antes de pagar a taxa.",
+      leitura:"Exemplo de concurso alinhado a quem estuda redes: serve para treinar o acompanhamento de prazos, taxa e conteúdo programático." },
+    { id:"ex-b", orgao:"Órgão Exemplo B", cargo:"Analista de Sistemas",
+      vagas:"5 vagas imediatas + 40 de cadastro de reserva",
+      salario:"R$ 12.000", salarioNota:"valor de exemplo + benefícios",
+      inscricao:"até 10/03/2027", inscricaoFim:"2027-03-10", taxa:"R$ 120",
+      banca:"Banca Exemplo B", prova:"25/04/2027", provaData:"2027-04-25",
+      requisito:"Formação superior na área de computação (exemplo); confira a lista de cursos aceitos.",
+      alerta:"Salário de exemplo alto costuma vir com concorrência alta: pese o custo da taxa.",
+      leitura:"Exemplo para praticar a decisão: vale como prova-treino séria se o requisito aceitar a sua formação." },
+    { id:"ex-c", orgao:"Órgão Exemplo C", cargo:"Especialista em Proteção de Dados",
+      vagas:"5 vagas imediatas + cadastro de reserva",
+      salario:"R$ 10.000", salarioNota:"valor de exemplo",
+      inscricao:"até 20/04/2027", inscricaoFim:"2027-04-20", taxa:"R$ 150",
+      banca:"Banca Exemplo C", prova:"06/06/2027", provaData:"2027-06-06",
+      requisito:"Cursos específicos listados no edital (exemplo).",
+      alerta:"Requisito restrito é o erro mais caro: sem o curso certo, nem a melhor nota resolve.",
+      leitura:"Exemplo de edital com requisito fechado — só entra quem cumpre a formação exigida." },
+    { id:"ex-d", orgao:"Órgão Exemplo D", cargo:"Técnico em TI e Analista de Segurança",
+      vagas:"Técnico em TI: 10 vagas · Analista de Segurança: 5 vagas",
+      salario:"R$ 6.000 / R$ 14.000", salarioNota:"valores de exemplo · técnico / analista",
+      inscricao:"até 15/05/2027", inscricaoFim:"2027-05-15", taxa:"R$ 80",
+      banca:"Banca Exemplo D", prova:"04/07/2027", provaData:"2027-07-04",
+      requisito:"Técnico: ensino médio + curso técnico (exemplo). Analista: graduação específica (exemplo).",
+      alerta:"Confira o local de lotação no edital: prova longe só faz sentido se houver disposição para mudar.",
+      leitura:"Exemplo com dois níveis no mesmo edital — bom para comparar requisito, salário e concorrência." },
+    { id:"ex-e", orgao:"Órgão Exemplo E", cargo:"Analista de TI — Segurança da Informação",
+      vagas:"referência do tipo de vaga que aparece em editais da área",
+      salario:"—", inscricao:"encerradas (exemplo)", taxa:"—", banca:"—",
+      prova:"21/02/2027", provaData:"2027-02-21", requisito:"—",
+      leitura:"Inscrições encerradas neste exemplo. Fica como referência para os próximos editais parecidos.",
+      encerrado:true }
+  ];
+
+  var PERFIL = [
+    "Formação técnica na área: já permite disputar cargos de nível médio/técnico (exemplo).",
+    "Graduação concluída abre cargos de nível superior, mas alguns editais listam cursos específicos. Conferir sempre o item de requisitos do edital.",
+    "Experiência prática na área é vantagem nas questões específicas — e no dia a dia do cargo."
+  ];
+
+  var REGRAS = [
+    "Só pagar taxa de concurso cujo requisito você cumpre ou cumprirá até a posse.",
+    "No máximo 2 a 3 inscrições por semestre, escolhidas, não por impulso.",
+    "Prova em outro estado só se você realmente toparia morar lá.",
+    "Curso preparatório pago só depois de 30 dias de estudo consistente gratuito. Antes disso, é gasto, não investimento."
+  ];
+
+  var ISENCAO_CHECKLIST = [
+    { id:"isencao-redome", texto:"Cadastrar-se como doador de medula no REDOME",
+      detalhe:"Coleta de sangue simples no hemocentro. Abre isenção em concurso federal enquanto estiver cadastrado." },
+    { id:"isencao-doar", texto:"Doar sangue regularmente",
+      detalhe:"Respeitando o intervalo mínimo orientado pelo hemocentro. Mantém as doações em dia para isenções estaduais e distritais — e ainda ajuda de verdade." },
+    { id:"isencao-declaracoes", texto:"Guardar as declarações do hemocentro",
+      detalhe:"Com nome, documento e datas. É o documento que o edital pede na hora de comprovar." }
+  ];
+
+  var ROTINA = [
+    { titulo:"Dia de trabalho", itens:[
+      "Só trabalho. No máximo uma revisão leve de 10 minutos, se sobrar energia. Sem culpa."
+    ]},
+    { titulo:"Dia de folga", itens:[
+      "2 blocos de 1 hora. Bloco 1: matéria principal. Bloco 2: tema complementar ou segundo idioma.",
+      "Prática de conversação por 20 minutos, como exemplo de hábito curto e diário."
+    ]},
+    { titulo:"Método", itens:[
+      "Questões em todo dia de estudo. Teoria só para corrigir o que errou.",
+      "Caderno de erros simples, no celular ou no papel.",
+      "Português e informática caem em praticamente todo concurso da área. Os temas específicos são o diferencial.",
+      "Discursiva: treinar 1 texto por semana quando o edital tiver essa etapa."
+    ]}
+  ];
+
+  /* Questões autorais de treino, genéricas, no estilo das bancas. */
+  var QUESTOES = [
+    { tema:"Segurança da informação", resposta:1,
+      pergunta:"Em uma rede corporativa, um usuário recebe um e-mail que parece vir do banco, com link para uma página idêntica à oficial, pedindo login e senha. Esse ataque é classificado como:",
+      opcoes:["DDoS","Phishing","Ransomware","SQL Injection","Brute force"],
+      explicacao:"Phishing é a isca: mensagem falsa que imita uma fonte confiável para roubar credenciais. DDoS derruba serviço, ransomware sequestra dados, SQL Injection ataca banco de dados e brute force tenta senhas em massa." },
+    { tema:"Redes", resposta:2,
+      pergunta:"Qual é a porta padrão do protocolo HTTPS?",
+      opcoes:["80","21","443","25","53"],
+      explicacao:"HTTPS usa a 443. A 80 é HTTP, 21 é FTP, 25 é SMTP (e-mail) e 53 é DNS. Porta é figurinha carimbada em prova de redes." },
+    { tema:"Segurança da informação", resposta:3,
+      pergunta:"O ransomware se caracteriza por:",
+      opcoes:["Sobrecarregar um servidor com requisições até ele cair","Interceptar o tráfego entre dois pontos da rede","Explorar falha em consulta a banco de dados","Criptografar os arquivos da vítima e exigir pagamento pelo resgate","Testar combinações de senha até acertar"],
+      explicacao:"Ransomware é sequestro digital: criptografa e cobra resgate. A defesa clássica cobrada em prova é backup isolado e testado, além de atualização e antivírus." },
+    { tema:"Português", resposta:1,
+      pergunta:"Assinale a frase em que o uso da crase está correto:",
+      opcoes:["Ele chegou à pé ao trabalho.","Assisti à aula de redes ontem.","Refiro-me à você nesta mensagem.","Entreguei o relatório à ele.","Começou à chover de repente."],
+      explicacao:"Crase é a fusão da preposição \"a\" com o artigo \"a\": \"assistir a\" + \"a aula\" = \"à aula\". Antes de verbo (chover), de pronome (ele) e de palavra masculina (pé) não há crase." },
+    { tema:"Informática", resposta:4,
+      pergunta:"No Excel, qual função procura um valor na primeira coluna de uma tabela e retorna um valor correspondente de outra coluna na mesma linha?",
+      opcoes:["SOMA","SE","MÉDIA","CONT.SE","PROCV"],
+      explicacao:"PROCV (VLOOKUP) é a busca vertical clássica. Bancas adoram: PROCV procura na vertical, PROCH na horizontal." },
+    { tema:"Redes", resposta:0,
+      pergunta:"Uma rede IPv4 com máscara /24 (255.255.255.0) possui quantos endereços utilizáveis para hosts?",
+      opcoes:["254","256","255","128","510"],
+      explicacao:"São 256 endereços no total, menos o de rede (.0) e o de broadcast (.255): 254 utilizáveis." },
+    { tema:"Segurança da informação", resposta:2,
+      pergunta:"O princípio do menor privilégio estabelece que um usuário deve:",
+      opcoes:["Ter acesso total para não travar o trabalho","Compartilhar a conta com a equipe do turno","Ter apenas as permissões mínimas necessárias para a sua função","Trocar a senha somente quando esquecer","Usar a mesma senha em todos os sistemas"],
+      explicacao:"Menor privilégio limita o estrago se a conta vazar ou for comprometida: grupo certo, permissão certa, nada a mais." },
+    { tema:"Sistema operacional", resposta:3,
+      pergunta:"No Linux, qual comando altera as permissões de um arquivo?",
+      opcoes:["chown","ls","mkdir","chmod","grep"],
+      explicacao:"chmod muda permissão (leitura/escrita/execução); chown muda o dono. A dupla cai direto em prova de técnico." },
+    { tema:"Banco de dados", resposta:1,
+      pergunta:"Em um banco de dados relacional, a chave primária serve para:",
+      opcoes:["Ordenar os registros alfabeticamente","Identificar cada registro de forma única, sem repetição nem valor nulo","Criptografar a tabela inteira","Ligar o banco à rede","Apagar registros duplicados automaticamente"],
+      explicacao:"Chave primária é o RG do registro: única e obrigatória. Quando ela aparece em outra tabela, vira chave estrangeira." },
+    { tema:"Português", resposta:0,
+      pergunta:"Assinale a frase gramaticalmente correta:",
+      opcoes:["Faz dois anos que estudo para concurso.","Fazem dois anos que estudo para concurso.","Houveram muitos inscritos no concurso.","Existia muitos candidatos na sala.","Choveram reclamações na ouvidoria."],
+      explicacao:"\"Fazer\" indicando tempo é impessoal: fica no singular (\"faz dois anos\"). O mesmo vale para \"haver\" no sentido de existir: \"houve muitos inscritos\"." },
+    { tema:"Segurança da informação", resposta:4,
+      pergunta:"Sobre função hash (ex.: SHA-256), é correto afirmar que:",
+      opcoes:["É uma criptografia que pode ser revertida com a chave certa","Gera saídas de tamanho variável conforme a entrada","Serve para comprimir arquivos","Substitui o antivírus na estação","É uma via de mão única: não se recupera o dado original a partir do resumo"],
+      explicacao:"Hash é impressão digital do dado: mão única, saída fixa. Serve para guardar senha e conferir integridade — se um bit muda, o resumo muda inteiro." },
+    { tema:"Redes", resposta:2,
+      pergunta:"A função principal do DNS é:",
+      opcoes:["Distribuir endereços IP automaticamente","Criptografar a navegação","Traduzir nomes de domínio em endereços IP","Bloquear sites maliciosos","Gerenciar filas de impressão"],
+      explicacao:"DNS é a lista telefônica da internet: nome vira IP. Quem distribui IP automaticamente é o DHCP — a troca dos dois é pegadinha clássica." },
+    { tema:"Informática", resposta:1,
+      pergunta:"No Windows, o atalho que abre diretamente o Gerenciador de Tarefas é:",
+      opcoes:["Ctrl + Alt + Del","Ctrl + Shift + Esc","Alt + Tab","Win + E","Ctrl + Shift + N"],
+      explicacao:"Ctrl+Shift+Esc abre direto. Ctrl+Alt+Del abre a tela de segurança, onde o Gerenciador é só uma das opções." },
+    { tema:"Segurança da informação", resposta:3,
+      pergunta:"Engenharia social é o ataque que explora principalmente:",
+      opcoes:["Falhas no código-fonte do sistema","Portas abertas no firewall","Senhas fracas de administradores","A confiança e o comportamento das pessoas","Vulnerabilidades do sistema operacional"],
+      explicacao:"Engenharia social ataca o humano, não a máquina: pretexto, urgência e autoridade falsa. Phishing é a forma mais comum dela." },
+    { tema:"Redes", resposta:0,
+      pergunta:"Sobre TCP e UDP, é correto afirmar que:",
+      opcoes:["O TCP é orientado à conexão e garante entrega confiável e ordenada","O UDP confirma o recebimento de cada pacote","O TCP é usado quando velocidade importa mais que confiabilidade","Ambos funcionam na camada de enlace","O UDP estabelece conexão antes de enviar dados"],
+      explicacao:"TCP: conexão, confirmação, ordem — web, e-mail, transferência. UDP: dispara e segue — vídeo, voz, DNS. Ambos são camada de transporte." },
+    { tema:"Português", resposta:2,
+      pergunta:"Na frase \"a fama na internet é efêmera\", a palavra \"efêmera\" significa:",
+      opcoes:["Eterna","Perigosa","Passageira, de curta duração","Merecida","Injusta"],
+      explicacao:"Efêmero é o que dura pouco. Vocabulário em contexto é questão garantida: leia a frase inteira antes de chutar." },
+    { tema:"Banco de dados", resposta:1,
+      pergunta:"Em SQL, qual cláusula filtra as linhas retornadas por um SELECT?",
+      opcoes:["ORDER BY","WHERE","GROUP BY","INSERT","JOIN"],
+      explicacao:"WHERE filtra linha a linha. ORDER BY ordena o resultado e GROUP BY agrupa — confundir os três é erro comum de iniciante." },
+    { tema:"Segurança da informação", resposta:4,
+      pergunta:"A regra 3-2-1 de backup recomenda:",
+      opcoes:["3 senhas, 2 usuários, 1 administrador","Backup a cada 3 dias, em 2 horários, 1 vez por semana","3 antivírus instalados ao mesmo tempo","Guardar tudo em 1 único HD externo","3 cópias dos dados, em 2 mídias diferentes, com 1 fora do local"],
+      explicacao:"3 cópias, 2 mídias, 1 fora do prédio (ou na nuvem). É a resposta que a banca quer quando o tema é ransomware e continuidade." },
+    { tema:"Sistema operacional", resposta:3,
+      pergunta:"A memória virtual (swap / arquivo de paginação) permite que o sistema:",
+      opcoes:["Aumente a velocidade do processador","Dobre a capacidade do disco rígido","Dispense o uso de memória RAM","Use parte do disco como extensão da RAM quando ela enche","Guarde senhas de forma segura"],
+      explicacao:"Quando a RAM lota, o sistema despeja páginas pouco usadas no disco. Funciona, mas é bem mais lento — por isso máquina lenta pede mais RAM, não mais swap." },
+    { tema:"Informática", resposta:0,
+      pergunta:"Um serviço de e-mail acessado pelo navegador é exemplo de qual modelo de nuvem?",
+      opcoes:["SaaS","IaaS","PaaS","On-premises","VPN"],
+      explicacao:"SaaS é o software pronto para usar. IaaS aluga infraestrutura (servidor virtual) e PaaS aluga a plataforma para desenvolver." },
+    { tema:"Redes", resposta:2,
+      pergunta:"Um endereço IPv4 é formado por quantos bits?",
+      opcoes:["16 bits","64 bits","32 bits","128 bits","8 bits"],
+      explicacao:"IPv4: 32 bits, quatro octetos (ex.: 192.168.0.1). Quem tem 128 bits é o IPv6." },
+    { tema:"Segurança da informação", resposta:1,
+      pergunta:"Para enviar uma mensagem confidencial usando criptografia assimétrica, o remetente cifra com:",
+      opcoes:["A própria chave privada","A chave pública do destinatário","A chave privada do destinatário","Uma senha compartilhada por e-mail","O certificado expirado do servidor"],
+      explicacao:"Confidencialidade: cifra com a pública de quem recebe, só a privada dele abre. Assinatura digital é o contrário: assina com a própria privada." },
+    { tema:"Português", resposta:3,
+      pergunta:"Assinale a frase pontuada corretamente:",
+      opcoes:["Os candidatos, chegaram cedo à prova.","Os candidatos chegaram, cedo à prova.","Os candidatos chegaram cedo, à prova.","Os candidatos chegaram cedo à prova.","Os, candidatos chegaram cedo à prova."],
+      explicacao:"Não se separa sujeito de verbo com vírgula: \"Os candidatos chegaram cedo à prova.\" É uma das pegadinhas mais repetidas de pontuação." },
+    { tema:"Redes e segurança", resposta:0,
+      pergunta:"A função de um firewall em uma rede é:",
+      opcoes:["Filtrar o tráfego de entrada e saída conforme regras definidas","Acelerar a conexão com a internet","Substituir o backup dos servidores","Distribuir endereços IP aos computadores","Armazenar os arquivos dos usuários"],
+      explicacao:"Firewall é o porteiro: deixa passar só o tráfego que as regras permitem. Não é antivírus, não é backup e não distribui IP (isso é o DHCP)." }
+  ];
+
+  /* ================= Ícones (traço, estilo Lucide) ================= */
+  var ICONS = {
+    home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    landmark:'<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/>',
+    droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    book:'<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+    alarm:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>',
+    calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v3l2 1"/>',
+    chevron:'<path d="m9 18 6-6-6-6"/>',
+    bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+    shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    store:'<path d="M4 10v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10"/><path d="M3 6l1.6-3h14.8L21 6c0 1.7-1.3 3-3 3-1.2 0-2.2-.7-2.7-1.6C14.8 8.3 13.5 9 12 9s-2.8-.7-3.3-1.6C8.2 8.3 7.2 9 6 9 4.3 9 3 7.7 3 6z"/><path d="M9 21v-6h6v6"/>',
+    cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>',
+    x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+    alert:'<path d="m21.7 18.4-8-14A2 2 0 0 0 12 3a2 2 0 0 0-1.7 1.4l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-2.6z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/>',
+    trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+    trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+    rotate:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    sparkles:'<path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'
+  };
+  function icon(name, size, strokeWidth, fill){
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' +
+      (fill ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="' +
+      (strokeWidth || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (ICONS[name] || "") + "</svg>";
+  }
+
+  /* ================= Estado (localStorage) ================= */
+  var LS_KEY = "planos-2027-exemplo-v1";
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(LS_KEY);
+      if(raw){
+        var s = JSON.parse(raw);
+        if(s && typeof s === "object"){
+          return {
+            checks: s.checks || {},
+            status: s.status || {},
+            donations: Array.isArray(s.donations) ? s.donations : [],
+            quiz: s.quiz || {}
+          };
+        }
+      }
+    }catch(e){}
+    return { checks:{}, status:{}, donations:[], quiz:{} };
+  }
+  var state = loadState();
+  function save(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var tab = "inicio";
+  var quizAtual = null;       /* null = primeira aberta / resultado */
+  var confirmarReset = false;
+  var erroDoacao = "";
+
+  var TOTAL_METAS = TRIMESTRES.reduce(function(n,t){ return n + t.metas.length; }, 0);
+  var LETRAS = ["A","B","C","D","E"];
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function diasAte(iso){
+    var hoje = new Date();
+    var inicio = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    var alvo = new Date(iso + "T00:00:00");
+    return Math.round((alvo - inicio) / 86400000);
+  }
+  function rotuloDias(d){
+    if(d < 0) return "prazo encerrado";
+    if(d === 0) return "é hoje!";
+    if(d === 1) return "falta 1 dia";
+    return "faltam " + d + " dias";
+  }
+  function formatarData(iso){
+    var p = String(iso).split("-");
+    return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
+  }
+  function metasFeitas(){
+    var n = 0;
+    TRIMESTRES.forEach(function(t){
+      t.metas.forEach(function(m){ if(state.checks[m.id]) n++; });
+    });
+    return n;
+  }
+  function quizStats(){
+    var respondidas = 0, acertos = 0;
+    Object.keys(state.quiz).forEach(function(k){
+      respondidas++;
+      if(state.quiz[k].correct) acertos++;
+    });
+    return { respondidas: respondidas, acertos: acertos };
+  }
+  function tituloSecao(titulo, sub){
+    return '<header class="sec-head"><h1>' + titulo + "</h1>" +
+      (sub ? "<p>" + sub + "</p>" : "") + "</header>";
+  }
+  function caixaMarcavel(id, rotulo, feito){
+    return '<span class="cb"><input type="checkbox" data-check="' + id +
+      '" aria-label="' + esc(rotulo) + '"' + (feito ? " checked" : "") + ">" +
+      icon("check", 16, 3.2) + "</span>";
+  }
+
+  /* ================= Início ================= */
+  function viewInicio(){
+    var feitas = metasFeitas();
+    var pct = TOTAL_METAS ? Math.round(feitas / TOTAL_METAS * 100) : 0;
+    var qs = quizStats();
+    var inscritos = Object.keys(state.status).filter(function(k){
+      return state.status[k] === "inscrito";
+    }).length;
+    var prazos = CONCURSOS.filter(function(c){
+      return c.inscricaoFim && diasAte(c.inscricaoFim) >= 0 && state.status[c.id] !== "descartado";
+    }).sort(function(a,b){ return a.inscricaoFim < b.inscricaoFim ? -1 : 1; });
+
+    var raio = 52, circ = 2 * Math.PI * raio;
+    var html = "<section>" +
+      tituloSecao("Seu 2027",
+        "Plano de exemplo com dados fictícios. Uma frente ativa por vez, o resto andando no automático.") +
+      '<div class="hero">' +
+        '<div class="ring" role="img" aria-label="' + pct + '% das metas do ano marcadas">' +
+          '<svg viewBox="0 0 124 124">' +
+            '<circle cx="62" cy="62" r="' + raio + '" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="11"/>' +
+            '<circle cx="62" cy="62" r="' + raio + '" fill="none" stroke="currentColor" stroke-width="11" ' +
+              'stroke-linecap="round" stroke-dasharray="' + circ.toFixed(2) + '" ' +
+              'stroke-dashoffset="' + (circ - circ * pct / 100).toFixed(2) + '"/>' +
+          "</svg>" +
+          '<span class="pct">' + pct + "%</span>" +
+        "</div>" +
+        '<div class="hero-body">' +
+          '<p class="hero-title">' + feitas + " de " + TOTAL_METAS + " metas do ano</p>" +
+          '<p class="hero-note">' + (feitas === 0
+            ? "Marca a primeira meta na aba Metas e o anel começa a andar."
+            : "Cada meta marcada fica salva neste navegador.") + "</p>" +
+          '<div class="chips">' +
+            '<span class="chip">Questões: ' + qs.acertos + "/" + qs.respondidas + " acertos</span>" +
+            '<span class="chip">Concursos inscritos: ' + inscritos + "</span>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+
+    if(prazos.length){
+      html += '<h2 class="section">Prazos chegando</h2><div>';
+      prazos.forEach(function(c){
+        var dias = diasAte(c.inscricaoFim);
+        var cor = dias <= 10 ? "coral" : "amber";
+        html += '<button type="button" class="prazo" data-ir="concursos">' +
+          '<span class="icon-circle ' + cor + '">' + icon("calendar", 22) + "</span>" +
+          '<span class="grow"><span class="org">' + esc(c.orgao) + "</span>" +
+          '<span class="sub">Inscrição ' + esc(c.inscricao) + " · taxa " + esc(c.taxa) + "</span></span>" +
+          '<span class="dias ' + cor + '">' + rotuloDias(dias) + "</span>" +
+          '<span class="chev">' + icon("chevron", 18) + "</span></button>";
+      });
+      html += "</div>";
+    }
+
+    html += '<h2 class="section">As 4 frentes</h2><div class="frentes">';
+    FRENTES.forEach(function(f){
+      html += '<article class="card frente">' +
+        '<span class="frente-icon" style="background:' + f.corFundo + ";color:" + f.cor + '">' +
+          icon(f.icone, 26) + "</span>" +
+        "<h3>" + esc(f.titulo) + "</h3>" +
+        '<p class="resumo" style="color:' + f.cor + '">' + esc(f.resumo) + "</p>" +
+        '<p class="detalhe">' + esc(f.detalhe) + "</p></article>";
+    });
+    html += "</div>";
+
+    html += '<button type="button" class="cta" data-ir="questoes">' +
+      '<span style="color:var(--amber)">' + icon("bulb", 28) + "</span>" +
+      '<span class="grow"><span class="t">Questão do treino</span>' +
+      '<span class="s">' + (qs.respondidas === 0
+        ? "Começa pela de phishing — tema clássico de segurança em prova."
+        : "Você já respondeu " + qs.respondidas + " de " + QUESTOES.length + ". Continua de onde parou.") +
+      "</span></span>" +
+      '<span style="color:var(--amber)">' + icon("chevron", 20) + "</span></button>";
+
+    html += '<p class="disclaimer"><strong>Dados fictícios.</strong> Metas, concursos, valores e ' +
+      "prazos desta página são exemplos com números redondos, só para demonstração. Antes de se " +
+      "inscrever em qualquer concurso real, confira sempre o edital oficial.</p></section>";
+    return html;
+  }
+
+  /* ================= Metas ================= */
+  function viewMetas(){
+    var html = "<section>" +
+      tituloSecao("Metas por trimestre",
+        "Metas de exemplo: marca o que for concluindo — fica salvo neste navegador. Sem culpa pelo que atrasar: move e segue.") +
+      '<div class="stack">';
+    TRIMESTRES.forEach(function(t){
+      var feitas = t.metas.filter(function(m){ return state.checks[m.id]; }).length;
+      var pct = Math.round(feitas / t.metas.length * 100);
+      html += '<article class="card">' +
+        '<div class="trim-head"><h2>' + esc(t.titulo) +
+          ' <span class="periodo">(' + esc(t.periodo) + ")</span></h2>" +
+          '<span class="trim-count">' + feitas + "/" + t.metas.length + "</span></div>" +
+        '<p class="tema">' + esc(t.tema) + "</p>" +
+        '<div class="progress" role="progressbar" aria-valuenow="' + pct +
+          '" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do ' +
+          esc(t.titulo) + ": " + pct + '%"><div style="width:' + pct + '%"></div></div>' +
+        '<ul class="checks">';
+      t.metas.forEach(function(m){
+        var feito = !!state.checks[m.id];
+        html += "<li><label>" + caixaMarcavel(m.id, m.texto, feito) +
+          '<span class="check-text' + (feito ? " done" : "") + '">' + esc(m.texto) + "</span>" +
+          "</label></li>";
+      });
+      html += "</ul></article>";
+    });
+    return html + "</div></section>";
+  }
+
+  /* ================= Concursos ================= */
+  var STATUS_OPCOES = [
+    { valor:"pensando", rotulo:"Pensando" },
+    { valor:"inscrito", rotulo:"Inscrito" },
+    { valor:"descartado", rotulo:"Descartado" }
+  ];
+  function cartaoConcurso(c){
+    var status = state.status[c.id] || "pensando";
+    var diasInsc = c.inscricaoFim ? diasAte(c.inscricaoFim) : null;
+    var diasProva = c.provaData ? diasAte(c.provaData) : null;
+    var html = '<article class="card concurso' + (status === "descartado" ? " descartado" : "") + '">' +
+      '<div class="conc-head"><div><h3>' + esc(c.orgao) + "</h3>" +
+      '<p class="cargo">' + esc(c.cargo) + "</p></div>";
+    if(c.encerrado){
+      html += '<span class="badge muted">ENCERRADO</span>';
+    } else if(diasInsc !== null && diasInsc >= 0){
+      html += '<span class="badge ' + (diasInsc <= 10 ? "coral" : "amber") +
+        '">inscrição: ' + rotuloDias(diasInsc) + "</span>";
+    }
+    html += "</div>" +
+      '<p class="salario">' + esc(c.salario) + "</p>" +
+      (c.salarioNota ? '<p class="salario-nota">' + esc(c.salarioNota) + "</p>" : "") +
+      '<p class="vagas">' + esc(c.vagas) + "</p>" +
+      '<dl class="facts">' +
+        '<div class="fact"><dt>Inscrições</dt><dd>' + esc(c.inscricao) + "</dd></div>" +
+        '<div class="fact"><dt>Prova</dt><dd>' + esc(c.prova) +
+          (diasProva !== null && diasProva >= 0
+            ? '<span class="countdown">' + rotuloDias(diasProva) + "</span>" : "") +
+          "</dd></div>" +
+        '<div class="fact"><dt>Taxa</dt><dd>' + esc(c.taxa) + "</dd></div>" +
+        '<div class="fact"><dt>Banca</dt><dd>' + esc(c.banca) + "</dd></div>" +
+      "</dl>" +
+      '<p class="requisito"><strong>Requisito: </strong>' + esc(c.requisito) + "</p>" +
+      (c.alerta
+        ? '<p class="alerta">' + icon("alert", 19) + "<span>" + esc(c.alerta) + "</span></p>"
+        : "") +
+      '<p class="leitura">' + esc(c.leitura) + "</p>";
+    if(!c.encerrado){
+      html += '<div class="status" role="group" aria-label="Sua decisão sobre ' + esc(c.orgao) + '">';
+      STATUS_OPCOES.forEach(function(o){
+        html += '<button type="button" data-status="' + c.id + ":" + o.valor +
+          '" aria-pressed="' + (status === o.valor) + '"' +
+          (status === o.valor ? ' class="ativo-' + o.valor + '"' : "") + ">" +
+          o.rotulo + "</button>";
+      });
+      html += "</div>";
+    }
+    return html + "</article>";
+  }
+  function viewConcursos(){
+    var html = "<section>" +
+      tituloSecao("Guia de concursos",
+        "Concursos fictícios de exemplo, com valores redondos. Marca sua decisão em cada um — fica salvo neste navegador.") +
+      '<article class="card"><h2 class="with-icon">' +
+        '<span style="color:var(--accent)">' + icon("clipboard", 22) + "</span>" +
+        "Perfil de exemplo para concurso</h2>" +
+        '<ul class="ticks dim">';
+    PERFIL.forEach(function(p){
+      html += "<li>" + '<span style="color:var(--accent)">' + icon("check", 17) + "</span>" +
+        "<span>" + esc(p) + "</span></li>";
+    });
+    html += '</ul></article><div class="stack-sm" style="margin-top:20px">';
+    CONCURSOS.forEach(function(c){ html += cartaoConcurso(c); });
+    html += '</div><article class="regras"><h2 class="with-icon" ' +
+      'style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;margin:0">' +
+      '<span style="color:var(--amber)">' + icon("shield", 22) + "</span>" +
+      "Regras para não jogar dinheiro fora</h2>" +
+      '<ul class="ticks">';
+    REGRAS.forEach(function(r){
+      html += "<li>" + '<span style="color:var(--amber)">' + icon("check", 17) + "</span>" +
+        "<span>" + esc(r) + "</span></li>";
+    });
+    return html + "</ul></article></section>";
+  }
+
+  /* ================= Isenção ================= */
+  function viewIsencao(){
+    var hoje = new Date();
+    var limite = new Date(hoje.getFullYear() - 1, hoje.getMonth(), hoje.getDate());
+    var doacoes = state.donations.slice().sort(function(a,b){
+      return a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id;
+    });
+    var nos12 = doacoes.filter(function(d){
+      return new Date(d.date + "T00:00:00") > limite;
+    }).length;
+    var ultima = doacoes[0];
+
+    var html = "<section>" +
+      tituloSecao("Isenção de taxa",
+        "Sangue e medula não são a mesma coisa na lei. Aqui está o mapa para não pagar taxa à toa.") +
+      '<div class="isencao-grid">' +
+        '<article class="info-card blue"><h2>' +
+          '<span style="color:var(--blue)">' + icon("landmark", 22) + "</span>Concurso federal</h2>" +
+          "<p>A <strong>Lei 13.656/2018</strong> isenta só quem está no CadÚnico (baixa renda) e " +
+          "<strong>doador de medula óssea cadastrado no REDOME</strong>. Doador de sangue " +
+          "<strong>não</strong> tem isenção federal.</p></article>" +
+        '<article class="info-card coral"><h2>' +
+          '<span style="color:var(--coral)">' + icon("droplet", 22) + "</span>DF e estados</h2>" +
+          "<p>Vários têm lei própria para doador de sangue. No DF, o padrão pedido é " +
+          "<strong>3 doações nos últimos 12 meses</strong>, com declaração do hemocentro. Cada " +
+          "edital confirma a regra e o prazo, que costuma ser curto e no início das inscrições.</p></article>" +
+      "</div>" +
+      '<p class="aviso">' + icon("alert", 20) +
+        "<span>Isenção se pede no prazo do edital, geralmente nos primeiros dias. Perdeu o prazo, paga a taxa.</span></p>" +
+      '<h2 class="section">Estratégia prática</h2>' +
+      '<article class="card"><ul class="checks" style="margin-top:0">';
+    ISENCAO_CHECKLIST.forEach(function(item){
+      var feito = !!state.checks[item.id];
+      html += "<li><label>" + caixaMarcavel(item.id, item.texto, feito) +
+        "<span>" + '<span class="check-title' + (feito ? " done" : "") + '">' +
+        esc(item.texto) + "</span>" +
+        '<span class="check-detail">' + esc(item.detalhe) + "</span></span></label></li>";
+    });
+    html += "</ul></article>" +
+      '<h2 class="section">Suas doações de sangue</h2>' +
+      '<article class="card"><div class="doacoes-head"><div class="gotas" aria-hidden="true">';
+    for(var i = 0; i < 3; i++){
+      var on = i < Math.min(nos12, 3);
+      html += '<span class="' + (on ? "on" : "off") + '">' + icon("droplet", 34, 2, on) + "</span>";
+    }
+    html += "</div><p><strong>" + nos12 + (nos12 === 1 ? " doação" : " doações") +
+      " nos últimos 12 meses</strong>" +
+      '<span class="sub">' + (nos12 >= 3
+        ? "Você já bate o padrão de 3 do DF — guarda as declarações."
+        : "Faltam " + (3 - nos12) + " para o padrão de 3 do DF.") +
+      (ultima ? " Última em " + formatarData(ultima.date) + "." : "") +
+      "</span></p></div>" +
+      '<form class="doacao" id="form-doacao">' +
+        '<div class="form-row">' +
+          '<label><span>Data da doação</span>' +
+            '<input type="date" id="doacao-data" aria-label="Data da doação"></label>' +
+          '<button type="submit" class="btn-coral">Registrar</button>' +
+        "</div>" +
+        '<label><span>Nota (opcional)</span>' +
+          '<input type="text" id="doacao-nota" aria-label="Nota da doação" maxlength="120" ' +
+          'placeholder="Ex.: hemocentro da sua cidade, declaração guardada"></label>' +
+        (erroDoacao ? '<p class="form-erro" role="alert">' + esc(erroDoacao) + "</p>" : "") +
+      "</form>";
+    if(doacoes.length === 0){
+      html += '<p class="vazio">' + icon("heart", 19) +
+        "Nenhuma doação registrada ainda. Quando doar, lança a data aqui.</p>";
+    } else {
+      html += '<ul class="doacoes">';
+      doacoes.forEach(function(d){
+        html += "<li>" + '<span style="color:var(--coral)">' + icon("droplet", 20) + "</span>" +
+          '<span class="grow"><span class="data">' + formatarData(d.date) + "</span>" +
+          (d.note ? '<span class="nota">' + esc(d.note) + "</span>" : "") + "</span>" +
+          '<button type="button" class="del" data-del-doacao="' + d.id +
+          '" aria-label="Apagar doação de ' + formatarData(d.date) + '">' +
+          icon("trash", 18) + "</button></li>";
+      });
+      html += "</ul>";
+    }
+    return html + "</article></section>";
+  }
+
+  /* ================= Questões ================= */
+  function viewQuestoes(){
+    var qs = quizStats();
+    var respondidas = qs.respondidas, acertos = qs.acertos;
+    var terminou = respondidas === QUESTOES.length;
+    var primeiraAberta = -1;
+    for(var i = 0; i < QUESTOES.length; i++){
+      if(!state.quiz[i]){ primeiraAberta = i; break; }
+    }
+    var indice = quizAtual !== null ? quizAtual
+      : (primeiraAberta === -1 ? QUESTOES.length - 1 : primeiraAberta);
+    var questao = QUESTOES[indice];
+    var resposta = state.quiz[indice];
+
+    var proxima = -1;
+    for(var j = indice + 1; j < QUESTOES.length; j++){
+      if(!state.quiz[j]){ proxima = j; break; }
+    }
+    if(proxima === -1) proxima = primeiraAberta;
+
+    var html = "<section>" +
+      tituloSecao("Treino de questões",
+        "Questões autorais de exemplo, no estilo das bancas: segurança, redes, português e informática. Uma por vez, com explicação.") +
+      '<div class="card placar"><span class="trofeu">' + icon("trophy", 28) + "</span>" +
+      "<p>" + acertos + (acertos === 1 ? " acerto" : " acertos") + " em " + respondidas +
+      (respondidas === 1 ? " respondida" : " respondidas") +
+      '<span class="sub">' + (respondidas > 0
+        ? Math.round(acertos / respondidas * 100) + "% de aproveitamento · faltam " +
+          (QUESTOES.length - respondidas)
+        : QUESTOES.length + " questões esperando") + "</span></p>";
+    if(respondidas > 0){
+      if(confirmarReset){
+        html += '<span class="confirm-reset">' +
+          '<button type="button" class="btn-soft coral-solid" data-quiz-reset="1">Zerar mesmo</button>' +
+          '<button type="button" class="btn-soft plain" data-quiz-reset="0">Não</button></span>';
+      } else {
+        html += '<button type="button" class="btn-soft" data-quiz-reset="perguntar">' +
+          icon("rotate", 15) + "Refazer</button>";
+      }
+    }
+    html += "</div>" +
+      '<div class="progress amber quiz-progress" role="progressbar" aria-valuenow="' + respondidas +
+      '" aria-valuemin="0" aria-valuemax="' + QUESTOES.length + '" aria-label="' + respondidas +
+      " de " + QUESTOES.length + ' questões respondidas"><div style="width:' +
+      (respondidas / QUESTOES.length * 100) + '%"></div></div>';
+
+    if(terminou && quizAtual === null){
+      html += '<article class="final"><span>' + icon("sparkles", 40) + "</span>" +
+        "<h2>Banco completo: " + acertos + "/" + QUESTOES.length + "</h2>" +
+        "<p>Revisa as que errou tocando nos números abaixo, ou refaz o treino para fixar.</p></article>";
+    } else {
+      html += '<article class="card questao">' +
+        '<p class="questao-meta"><span class="badge blue">' +
+        esc(questao.tema.toUpperCase()) + "</span>" +
+        '<span class="questao-num">Questão ' + (indice + 1) + " de " + QUESTOES.length + "</span></p>" +
+        '<h2 class="pergunta">' + esc(questao.pergunta) + '</h2><div class="opcoes">';
+      questao.opcoes.forEach(function(opcao, i){
+        var letra = LETRAS[i];
+        var escolhida = resposta && resposta.chosen === letra;
+        var certa = resposta && questao.resposta === i;
+        var classe = "opcao" + (resposta
+          ? (certa ? " certa" : escolhida ? " errada" : " apagada") : "");
+        var marcador = resposta && certa ? icon("check", 16, 3.2)
+          : resposta && escolhida ? icon("x", 16, 3.2) : letra;
+        html += '<button type="button" class="' + classe + '" data-opcao="' + i + '"' +
+          (resposta ? " disabled" : "") +
+          ' aria-label="Alternativa ' + letra + ": " + esc(opcao) + '">' +
+          '<span class="letra">' + marcador + "</span><span>" + esc(opcao) + "</span></button>";
+      });
+      html += "</div>";
+      if(resposta){
+        html += '<div class="feedback ' + (resposta.correct ? "ok" : "no") + '" role="status">' +
+          '<p class="veredito">' + (resposta.correct
+            ? "Acertou!"
+            : "Não foi dessa vez — a certa é a " + LETRAS[questao.resposta] + ".") + "</p>" +
+          '<p class="explicacao">' + esc(questao.explicacao) + "</p>" +
+          (proxima !== -1
+            ? '<button type="button" class="btn-primary" data-proxima="' + proxima +
+              '">Próxima questão</button>'
+            : '<button type="button" class="btn-primary" data-proxima="resultado">' +
+              "Ver resultado</button>") +
+          "</div>";
+      }
+      html += "</article>";
+    }
+
+    html += '<div class="mapa" aria-label="Mapa das questões">';
+    QUESTOES.forEach(function(_, i){
+      var r = state.quiz[i];
+      var classe = r ? (r.correct ? "acertou" : "errou") : "";
+      var atual = i === indice && !(terminou && quizAtual === null);
+      if(atual) classe += (classe ? " " : "") + "atual";
+      html += '<button type="button" data-questao="' + i + '"' +
+        (classe ? ' class="' + classe + '"' : "") +
+        ' aria-label="Questão ' + (i + 1) +
+        (r ? (r.correct ? ", acertou" : ", errou") : ", não respondida") + '"' +
+        (atual ? ' aria-current="true"' : "") + ">" + (i + 1) + "</button>";
+    });
+    return html + "</div></section>";
+  }
+
+  /* ================= Rotina ================= */
+  function viewRotina(){
+    var html = "<section>" +
+      tituloSecao("Rotina de estudo",
+        "Rotina de exemplo: ajustar aos seus horários sem se quebrar — dia de trabalho é só trabalho.") +
+      '<div class="stack-sm">';
+    ROTINA.forEach(function(bloco){
+      html += '<article class="card rotina-card"><h2>' + esc(bloco.titulo) + "</h2>" +
+        '<ul class="ticks">';
+      bloco.itens.forEach(function(item){
+        html += "<li>" + icon("check", 18) + "<span>" + esc(item) + "</span></li>";
+      });
+      html += "</ul></article>";
+    });
+    html += "</div>" +
+      '<p class="fio"><strong>O fio que costura tudo:</strong> uma frente ativa por vez, ' +
+      "com o resto andando no automático. Cada meta marcada e cada questão respondida aqui " +
+      "são um passo do plano de exemplo.</p></section>";
+    return html;
+  }
+
+  /* ================= Navegação e render ================= */
+  var TABS = [
+    { id:"inicio", rotulo:"Início", icone:"home" },
+    { id:"metas", rotulo:"Metas", icone:"target" },
+    { id:"concursos", rotulo:"Concursos", icone:"landmark" },
+    { id:"isencao", rotulo:"Isenção", icone:"droplet" },
+    { id:"questoes", rotulo:"Questões", icone:"book" },
+    { id:"rotina", rotulo:"Rotina", icone:"alarm" }
+  ];
+  var VIEWS = {
+    inicio: viewInicio, metas: viewMetas, concursos: viewConcursos,
+    isencao: viewIsencao, questoes: viewQuestoes, rotina: viewRotina
+  };
+  var app = document.getElementById("app");
+  var tabbar = document.getElementById("tabbar");
+
+  function render(manterScroll){
+    var y = window.scrollY;
+    app.innerHTML = VIEWS[tab]();
+    tabbar.innerHTML = TABS.map(function(t){
+      var ativo = tab === t.id;
+      return '<button type="button" data-tab="' + t.id + '" aria-pressed="' + ativo + '"' +
+        (ativo ? ' class="ativo"' : "") + ">" +
+        icon(t.icone, 22, ativo ? 2.6 : 2) + t.rotulo + "</button>";
+    }).join("");
+    if(manterScroll) window.scrollTo(0, y);
+  }
+  function irPara(nova){
+    tab = nova;
+    render(false);
+    window.scrollTo(0, 0);
+  }
+
+  tabbar.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-tab]");
+    if(btn) irPara(btn.getAttribute("data-tab"));
+  });
+
+  app.addEventListener("click", function(e){
+    var el;
+    if((el = e.target.closest("[data-ir]"))){ irPara(el.getAttribute("data-ir")); return; }
+    if((el = e.target.closest("[data-status]"))){
+      var partes = el.getAttribute("data-status").split(":");
+      state.status[partes[0]] = partes[1];
+      save(); render(true); return;
+    }
+    if((el = e.target.closest("[data-del-doacao]"))){
+      var id = Number(el.getAttribute("data-del-doacao"));
+      state.donations = state.donations.filter(function(d){ return d.id !== id; });
+      save(); render(true); return;
+    }
+    if((el = e.target.closest("[data-opcao]"))){
+      var primeiraAberta = -1;
+      for(var i = 0; i < QUESTOES.length; i++){
+        if(!state.quiz[i]){ primeiraAberta = i; break; }
+      }
+      var indice = quizAtual !== null ? quizAtual
+        : (primeiraAberta === -1 ? QUESTOES.length - 1 : primeiraAberta);
+      if(state.quiz[indice]) return;
+      var escolha = Number(el.getAttribute("data-opcao"));
+      quizAtual = indice;
+      state.quiz[indice] = {
+        chosen: LETRAS[escolha],
+        correct: escolha === QUESTOES[indice].resposta
+      };
+      save(); render(true); return;
+    }
+    if((el = e.target.closest("[data-proxima]"))){
+      var destino = el.getAttribute("data-proxima");
+      quizAtual = destino === "resultado" ? null : Number(destino);
+      render(true); return;
+    }
+    if((el = e.target.closest("[data-questao]"))){
+      quizAtual = Number(el.getAttribute("data-questao"));
+      render(true); return;
+    }
+    if((el = e.target.closest("[data-quiz-reset]"))){
+      var acao = el.getAttribute("data-quiz-reset");
+      if(acao === "perguntar"){ confirmarReset = true; }
+      else if(acao === "1"){
+        state.quiz = {}; quizAtual = 0; confirmarReset = false; save();
+      } else { confirmarReset = false; }
+      render(true); return;
+    }
+  });
+
+  app.addEventListener("change", function(e){
+    var cb = e.target.closest("[data-check]");
+    if(cb){
+      state.checks[cb.getAttribute("data-check")] = cb.checked;
+      save(); render(true);
+    }
+  });
+
+  app.addEventListener("submit", function(e){
+    if(e.target.id !== "form-doacao") return;
+    e.preventDefault();
+    var data = document.getElementById("doacao-data").value;
+    var nota = document.getElementById("doacao-nota").value.trim().slice(0, 120);
+    if(!data){
+      erroDoacao = "Escolhe a data da doação primeiro.";
+      render(true);
+      return;
+    }
+    erroDoacao = "";
+    state.donations.push({ id: Date.now(), date: data, note: nota });
+    save(); render(true);
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
